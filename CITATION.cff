@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+title: SSM-MaskDINO
+message: If you use this software, please cite it and the upstream methods.
+type: software
+authors:
+  - family-names: Akram
+    given-names: Ali
+  - family-names: Ali
+    given-names: Mohsen
+  - family-names: Sultani
+    given-names: Waqas
+license: Apache-2.0
+abstract: >-
+  Training and evaluation code for SSM-MaskDINO and SSM-DI-MaskDINO.
+  MambaVision-T is used as a public hybrid backbone. Encoder-side changes
+  are high-resolution feature routing and bidirectional SSM mixing in the
+  Mask DINO pixel encoder. DI-MaskDINO is an optional decoder.

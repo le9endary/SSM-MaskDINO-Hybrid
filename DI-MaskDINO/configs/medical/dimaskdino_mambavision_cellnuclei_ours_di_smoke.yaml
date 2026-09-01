@@ -1,0 +1,13 @@
+# SSM-DI-MaskDINO Cellnuclei smoke — 80 iters
+
+_BASE_: "dimaskdino_mambavision_cellnuclei_ours_di.yaml"
+
+SOLVER:
+  MAX_ITER: 80
+  STEPS: (60,)
+  WARMUP_ITERS: 10
+
+TEST:
+  EVAL_PERIOD: 0
+
+OUTPUT_DIR: "output/dimaskdino_mambavision_cellnuclei_ours_di_smoke"

@@ -1,0 +1,14 @@
+cython
+scipy
+shapely
+timm
+h5py
+submitit
+scikit-image
+opencv-python
+numpy
+pandas
+Pillow
+pycocotools
+pyyaml
+pytest

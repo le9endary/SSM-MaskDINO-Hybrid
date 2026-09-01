@@ -1,0 +1,77 @@
+# SSM-DI-MaskDINO on BUSI — Ours 3 + DI decoder
+#
+# Fair match to locked Ours (maskdino_mambavision_busi_ours.yaml):
+#   452 train / 131 test, 256², bs=4, 30ep → 3390 iters, Q=200, DN off,
+#   F2–F5 + BiMamba, NUM_CLASSES=1, DETECTIONS_PER_IMAGE=10
+# DI kept: DIMaskDINODecoder + FIRST_SELECTED_QUERIES=400
+#
+# Eval: PolypEvaluator Dice/IoU (merged binary masks, score≥0.5)
+# EVAL_PERIOD=0 → one final eval after train (no mid-train GPU waste)
+
+_BASE_: "../Base_DIMaskDINO_COCO.yaml"
+
+MODEL:
+  META_ARCHITECTURE: "MaskDINO"
+  BACKBONE:
+    NAME: "build_mambavision_backbone"
+    FREEZE_AT: 0
+  WEIGHTS: ""
+
+  SEM_SEG_HEAD:
+    NUM_CLASSES: 1
+    IN_FEATURES: ["res2", "res3", "res4", "res5"]
+    DEFORMABLE_TRANSFORMER_ENCODER_IN_FEATURES: ["res2", "res3", "res4", "res5"]
+    NUM_FEATURE_LEVELS: 4
+    TOTAL_NUM_FEATURE_LEVELS: 4
+    USE_SSM_ENCODER: true
+
+  MaskDINO:
+    TRANSFORMER_DECODER_NAME: "DIMaskDINODecoder"
+    NUM_OBJECT_QUERIES: 200
+    FIRST_SELECTED_QUERIES: 400
+    NUM_GUIDING_TOKENS: 50
+    TI_LAYERS: 2
+    DN: "no"
+    DN_NUM: 0
+    TRAIN_NUM_POINTS: 6272
+
+DATASETS:
+  TRAIN: ("busi_train",)
+  TEST:  ("busi_test",)
+
+INPUT:
+  IMAGE_SIZE: 256
+  MIN_SCALE: 0.8
+  MAX_SCALE: 1.25
+  FORMAT: "RGB"
+  DATASET_MAPPER_NAME: "coco_instance_lsj"
+  MIN_SIZE_TEST: 256
+  MAX_SIZE_TEST: 256
+
+DATALOADER:
+  FILTER_EMPTY_ANNOTATIONS: True
+  NUM_WORKERS: 4
+
+SOLVER:
+  IMS_PER_BATCH: 4
+  BASE_LR: 0.0001
+  MAX_ITER: 3390
+  STEPS: (2712, 3153)
+  WARMUP_FACTOR: 1.0
+  WARMUP_ITERS: 100
+  WEIGHT_DECAY: 0.05
+  OPTIMIZER: "ADAMW"
+  BACKBONE_MULTIPLIER: 0.1
+  CLIP_GRADIENTS:
+    ENABLED: True
+    CLIP_TYPE: "full_model"
+    CLIP_VALUE: 0.01
+    NORM_TYPE: 2.0
+  AMP:
+    ENABLED: True
+
+TEST:
+  EVAL_PERIOD: 0
+  DETECTIONS_PER_IMAGE: 10
+
+OUTPUT_DIR: "output/dimaskdino_mambavision_busi_ours_di_30ep"

@@ -1,0 +1,30 @@
+SSM-MaskDINO
+============
+
+This distribution includes modified copies of the following projects.
+All of them are used under the Apache License 2.0 unless noted.
+
+Mask DINO
+  Copyright (c) IDEA Research.
+  https://github.com/IDEA-Research/MaskDINO
+  Original LICENSE is preserved in MaskDINO/LICENSE.
+
+DI-MaskDINO
+  Copyright of the original DI-MaskDINO authors.
+  Original LICENSE is preserved in DI-MaskDINO/LICENSE.
+
+Detectron2
+  Copyright (c) Facebook, Inc. and its affiliates.
+  https://github.com/facebookresearch/detectron2
+
+MambaVision
+  NVIDIA MambaVision-T ImageNet-1K backbone.
+  https://huggingface.co/nvidia/MambaVision-T-1K
+  Used as a public hybrid encoder. This work does not propose a new backbone.
+
+PanNuke-metrics primitives in tools/pannuke_pq/pq_core.py
+  Adapted from TissueImageAnalytics/PanNuke-metrics.
+
+Encoder-side modifications in this repository (high-resolution feature routing
+and bidirectional SSM mixing in the Mask DINO pixel encoder) are provided by
+the authors of SSM-MaskDINO under the same Apache License 2.0.

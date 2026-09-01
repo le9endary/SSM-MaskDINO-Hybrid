@@ -1,0 +1,50 @@
+# Byte-compiled
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+*.so
+*.pyd
+_ext
+
+# Models and data
+*.pth
+*.pkl
+*.npy
+*.npz
+*.tar
+*.tar.gz
+data/*
+!data/README.md
+output/
+outputs/
+weights/
+*.pt
+
+# Logs and caches
+*.log
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.ipynb_checkpoints/
+
+# Editors / OS
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Secrets and local env
+.env
+.env.*
+*.pem
+credentials*
+modal.toml
+.modalgore
+.cursor/
+
+# CUDA build leftovers
+**/ops/build/

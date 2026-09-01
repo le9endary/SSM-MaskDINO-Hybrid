@@ -1,0 +1,69 @@
+# CoNSeP — Mask DINO ResNet-50 baseline
+# Matched to Ours protocol: bs=4, 30 epochs (4860 iters), DN off, EVAL_PERIOD=0
+# Encoder: F3–F5 (standard Mask DINO), no SSM
+
+_BASE_: "../../coco/instance-segmentation/maskdino_R50_bs16_50ep_3s_dowsample1_2048.yaml"
+
+MODEL:
+  META_ARCHITECTURE: "MaskDINO"
+  BACKBONE:
+    NAME: "build_resnet_backbone"
+    FREEZE_AT: 4
+  WEIGHTS: "detectron2://ImageNetPretrained/MSRA/R-50.pkl"
+  RESNETS:
+    OUT_FEATURES: ["res2", "res3", "res4", "res5"]
+
+  SEM_SEG_HEAD:
+    NUM_CLASSES: 4
+    IN_FEATURES: ["res2", "res3", "res4", "res5"]
+    DEFORMABLE_TRANSFORMER_ENCODER_IN_FEATURES: ["res3", "res4", "res5"]
+    NUM_FEATURE_LEVELS: 4
+    TOTAL_NUM_FEATURE_LEVELS: 4
+    USE_SSM_ENCODER: false
+
+  MaskDINO:
+    NUM_OBJECT_QUERIES: 200
+    DN: "no"
+    DN_NUM: 0
+    TRAIN_NUM_POINTS: 6272
+
+DATASETS:
+  TRAIN: ("consep_patches_train",)
+  TEST:  ("consep_patches_test",)
+
+INPUT:
+  IMAGE_SIZE: 256
+  MIN_SCALE: 0.8
+  MAX_SCALE: 1.25
+  FORMAT: "RGB"
+  DATASET_MAPPER_NAME: "coco_instance_lsj"
+  MIN_SIZE_TEST: 256
+  MAX_SIZE_TEST: 256
+
+DATALOADER:
+  FILTER_EMPTY_ANNOTATIONS: True
+  NUM_WORKERS: 4
+
+SOLVER:
+  IMS_PER_BATCH: 4
+  BASE_LR: 0.0001
+  MAX_ITER: 4860
+  STEPS: (3888, 4374)
+  WARMUP_FACTOR: 1.0
+  WARMUP_ITERS: 100
+  WEIGHT_DECAY: 0.05
+  OPTIMIZER: "ADAMW"
+  BACKBONE_MULTIPLIER: 0.0
+  CLIP_GRADIENTS:
+    ENABLED: True
+    CLIP_TYPE: "full_model"
+    CLIP_VALUE: 0.01
+    NORM_TYPE: 2.0
+  AMP:
+    ENABLED: True
+
+TEST:
+  EVAL_PERIOD: 0
+  DETECTIONS_PER_IMAGE: 300
+
+OUTPUT_DIR: "output/consep_patches/r50_30ep"
