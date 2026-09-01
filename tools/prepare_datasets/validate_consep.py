@@ -2,7 +2,8 @@
 """
 Validate CoNSeP COCO conversion + Detectron2 registration.
 
-Writes visual overlays under data/consep/meta/validation_viz/ for manual inspection.
+Writes visual overlays under $DATA_ROOT/consep/meta/validation_viz/ for manual
+inspection.
 Does NOT train or spend Modal credits.
 """
 
@@ -16,8 +17,11 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw
 
-ROOT = Path(__file__).resolve().parents[1]
-CONSEP = ROOT / "data" / "consep"
+REPO_ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(REPO_ROOT / "tools"))
+from repo_paths import data_root, require_exists
+
+CONSEP = data_root() / "consep"
 VIZ = CONSEP / "meta" / "validation_viz"
 
 # BGR-ish vivid colors for classes 0..3
@@ -54,6 +58,7 @@ def draw_overlay(img: Image.Image, anns, categories_by_id) -> Image.Image:
 
 
 def validate_json_splits():
+    require_exists(CONSEP, "converted CoNSeP dataset")
     report = {}
     for split, expected_n in [("train", 27), ("test", 14)]:
         coco = load_coco(split)
@@ -138,8 +143,7 @@ def write_visuals(n_per_split: int = 3):
             out = draw_overlay(img, anns, cats)
             # side-by-side with official overlay if present
             raw_ov = (
-                ROOT
-                / "data"
+                data_root()
                 / "consep_raw"
                 / "official"
                 / "CoNSeP"
@@ -164,7 +168,7 @@ def write_visuals(n_per_split: int = 3):
 
 
 def validate_detectron2():
-    sys.path.insert(0, str(ROOT / "MaskDINO"))
+    sys.path.insert(0, str(REPO_ROOT / "MaskDINO"))
     from detectron2.data import DatasetCatalog, MetadataCatalog
     from detectron2.data.datasets import register_coco_instances
     from detectron2.structures import BoxMode

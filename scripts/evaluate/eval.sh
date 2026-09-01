@@ -1,9 +1,11 @@
 #!/usr/bin/env bash
 set -euo pipefail
+
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 CFG="${1:?config yaml path}"
 WEIGHTS="${2:?checkpoint path}"
 shift 2 || true
+
 export DATA_ROOT="${DATA_ROOT:-$ROOT/data}"
 if [[ "$CFG" == *DI-MaskDINO* ]] || [[ "$CFG" == *dimaskdino* ]]; then
   export PYTHONPATH="$ROOT/DI-MaskDINO:${PYTHONPATH:-}"

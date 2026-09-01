@@ -48,7 +48,7 @@ def build_pixel_decoder(cfg, input_shape):
 
 
 class BiMambaVisionMixer(nn.Module):
-    """Bidirectional SSM sublayer for the pixel decoder encoder (Ours contribution 3)."""
+    """Bidirectional SSM sublayer for the pixel decoder encoder."""
 
     def __init__(self, d_model: int = 256):
         super().__init__()
@@ -503,4 +503,3 @@ class MaskDINOEncoder(nn.Module):
                 multi_scale_features.append(o)
                 num_cur_levels += 1
         return self.mask_features(out[-1]), out[0], multi_scale_features
-

@@ -101,10 +101,8 @@ class BiMambaVisionMixer(nn.Module):
     Bidirectional SSM sublayer for the pixel decoder encoder.
 
     Processes the flattened token sequence (B, N, D) in both forward and
-    backward directions using MambaVisionMixer, then combines them. This
-    compensates for the directional bias of SSM backbone features (MambaVision
-    scans left-to-right, so its features know more about left/above context
-    than right/below). The backward scan restores isotropy before the FFN.
+    reverse order using independent MambaVisionMixer modules, then combines
+    the two outputs before the feed-forward network.
 
     Only instantiated when USE_SSM_ENCODER=True in config.
     """
@@ -124,7 +122,7 @@ class BiMambaVisionMixer(nn.Module):
         Args:
             src: (B, N, D) flattened token sequence from all feature levels.
         Returns:
-            (B, N, D) — same shape, directional bias compensated.
+            (B, N, D), with the same token ordering and feature dimension.
         """
         # Forward scan: left→right (natural order)
         y_fwd = self.fwd_mixer(src)
@@ -272,9 +270,8 @@ class SSMEncoderLayer(nn.Module):
             → [FFN + LN + residual]
             → src
 
-    The BiMamba sublayer compensates for the directional bias of SSM backbone
-    features (e.g. MambaVision) by processing the token sequence in both
-    forward and backward scan directions.
+    The BiMamba sublayer processes the token sequence in forward and reverse
+    scan directions.
     """
 
     def __init__(self,
@@ -315,7 +312,7 @@ class SSMEncoderLayer(nn.Module):
         src = src + self.dropout1(src2)
         src = self.norm1(src)
 
-        # bidirectional SSM — compensates for SSM backbone directional bias
+        # Bidirectional SSM mixing in forward and reverse token order.
         src = self.bi_mamba(src)
 
         # ffn
@@ -627,4 +624,3 @@ class MaskDINOEncoder(nn.Module):
                 multi_scale_features.append(o)
                 num_cur_levels += 1
         return self.mask_features(out[-1]), out[0], multi_scale_features
-

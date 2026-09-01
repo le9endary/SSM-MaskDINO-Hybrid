@@ -8,7 +8,7 @@ Only registers datasets whose annotation files exist.
 import os
 from pathlib import Path
 
-from detectron2.data import MetadataCatalog
+from detectron2.data import DatasetCatalog, MetadataCatalog
 from detectron2.data.datasets import register_coco_instances
 
 _DIMASKDINO_ROOT = Path(__file__).resolve().parents[3]
@@ -22,12 +22,10 @@ _DATA_ROOT = (
 
 def _try_register(name, ann_file, img_dir, evaluator_type=None):
     if Path(ann_file).exists() and Path(img_dir).exists():
-        try:
+        if name not in DatasetCatalog.list():
             register_coco_instances(name, {}, str(ann_file), str(img_dir))
-            if evaluator_type is not None:
-                MetadataCatalog.get(name).set(evaluator_type=evaluator_type)
-        except Exception:
-            pass
+        if evaluator_type is not None:
+            MetadataCatalog.get(name).set(evaluator_type=evaluator_type)
 
 
 # PanNuke

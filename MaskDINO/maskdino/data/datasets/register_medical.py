@@ -9,7 +9,7 @@ safe to import even before the data is downloaded.
 import os
 from pathlib import Path
 from detectron2.data.datasets import register_coco_instances
-from detectron2.data import MetadataCatalog
+from detectron2.data import DatasetCatalog, MetadataCatalog
 
 _MASKDINO_ROOT = Path(__file__).resolve().parents[3]
 _env_root = os.environ.get("DATA_ROOT")
@@ -33,13 +33,11 @@ _CELLNUCLEI_ROOT = _DATA_ROOT / "cellnuclei"
 
 def _try_register(name, ann_file, img_dir, evaluator_type=None):
     if Path(ann_file).exists() and Path(img_dir).exists():
-        try:
+        if name not in DatasetCatalog.list():
             register_coco_instances(name, {}, str(ann_file), str(img_dir))
-            if evaluator_type is not None:
-                # Override the default "coco" evaluator type set by register_coco_instances
-                MetadataCatalog.get(name).set(evaluator_type=evaluator_type)
-        except Exception:
-            pass   # already registered (e.g. via register_pannuke.py)
+        if evaluator_type is not None:
+            # Override the default "coco" evaluator type set by register_coco_instances.
+            MetadataCatalog.get(name).set(evaluator_type=evaluator_type)
 
 
 # PanNuke (legacy single-holdout: train=fold1+2, test=fold3)

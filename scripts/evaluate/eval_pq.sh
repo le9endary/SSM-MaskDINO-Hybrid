@@ -1,10 +1,12 @@
 #!/usr/bin/env bash
 set -euo pipefail
+
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 PREDS="${1:?coco_instances_results.json}"
-GT="${2:?$DATA_ROOT/pannuke/annotations/test.json}"
+GT="${2:?PanNuke COCO ground-truth JSON}"
 TRUE_DIR="${3:?directory with masks.npy and types.npy}"
-OUT="${4:?output directory for pred masks and metrics}"
+OUT="${4:?output directory for prediction masks and metrics}"
+
 export DATA_ROOT="${DATA_ROOT:-$ROOT/data}"
 mkdir -p "$OUT"
 python "$ROOT/tools/pannuke_pq/convert_preds.py" \

@@ -11,8 +11,8 @@ is used as a public hybrid encoder.
 2. **Bidirectional SSM mixing.** After deformable attention in each of the six
    pixel-encoder layers, a BiMamba mixer runs when `USE_SSM_ENCODER: true`.
 
-The mask head still uses the multi-scale features from the pixel decoder
-(`IN_FEATURES: ["res2","res3","res4","res5"]`) in the reported configs.
+The intended four-level configs use `res2` through `res5`. The artifact-backed
+PanNuke SSM-MaskDINO run additionally used `res6`; see `docs/CONFIGS.md`.
 
 ## Decoder options
 
@@ -23,6 +23,6 @@ Keep the two packages separate. They are not merged.
 
 ## What is not in this release
 
-- `arch_v2` / `arch_v3` / `res6` experimental encoder variants
-- Test-tuned PanNuke three-fold PQ numbers
-- Checkpoints, datasets, Modal credentials
+- Checkpoints and datasets
+- Credentials or private training infrastructure
+- Numerical reproduction claims for configurations without released artifacts
