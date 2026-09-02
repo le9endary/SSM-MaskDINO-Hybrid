@@ -33,7 +33,7 @@ DI-MaskDINO/              # DI decoder + the same encoder
 tools/
   prepare_datasets/       # PanNuke, CoNSeP, BUSI, Cellnuclei converters
   evaluation/             # COCO AP helpers and Dice/IoU metrics
-  pannuke_pq/             # PanNuke mPQ / bPQ (optional analysis sweeps)
+  pannuke_pq/             # PanNuke mPQ / bPQ conversion and evaluation
   repo_paths.py           # DATA_ROOT resolution
 scripts/train/            # convenience launchers
 scripts/evaluate/
@@ -50,7 +50,7 @@ registration reads dataset locations from `DATA_ROOT`.
 | Switch | Config key | Off | On |
 |---|---|---|---|
 | Decoder | `MODEL.MaskDINO.TRANSFORMER_DECODER_NAME` | `MaskDINODecoder` (MaskDINO/) | `DIMaskDINODecoder` (DI-MaskDINO/) |
-| Backbone | `MODEL.BACKBONE.NAME` | ResNet-50 / Swin-T baselines | `MambaVisionBackbone` |
+| Backbone | `MODEL.BACKBONE.NAME` | ResNet-50 / Swin-T baselines | `build_mambavision_backbone` |
 | High-resolution routing | `MODEL.SEM_SEG_HEAD.DEFORMABLE_TRANSFORMER_ENCODER_IN_FEATURES` | `["res3","res4","res5"]` | `["res2","res3","res4","res5"]` |
 | Bidirectional SSM mixer | `MODEL.SEM_SEG_HEAD.USE_SSM_ENCODER` | `false` | `true` |
 
@@ -68,12 +68,19 @@ the bidirectional mixer in all six pixel-encoder layers:
 
 `MaskDINO/configs/medical/maskdino_mambavision_pannuke_ours.yaml`
 
-SSM-DI-MaskDINO:
+## Experiment configurations
 
-`DI-MaskDINO/configs/medical/dimaskdino_mambavision_pannuke_ours_di.yaml`
+| Dataset | Mask DINO baselines | SSM-MaskDINO | DI-MaskDINO baseline | SSM-DI-MaskDINO |
+|---|---|---|---|---|
+| PanNuke | `maskdino_{R50,swinT}_pannuke_30ep.yaml` | `maskdino_mambavision_pannuke_ours.yaml` | `dimaskdino_R50_pannuke_30ep.yaml` | `dimaskdino_mambavision_pannuke_ours_di.yaml` |
+| CoNSeP | `consep/maskdino_{R50,swinT}_consep_30ep.yaml` | `consep/maskdino_mambavision_consep_ours.yaml` | `dimaskdino_R50_consep_30ep.yaml` | `dimaskdino_mambavision_consep_ours_di.yaml` |
+| BUSI | `maskdino_{R50,swinT}_busi_30ep.yaml` | `maskdino_mambavision_busi_ours.yaml` | `dimaskdino_R50_busi_30ep.yaml` | `dimaskdino_mambavision_busi_ours_di.yaml` |
+| Cellnuclei | `maskdino_{R50,swinT}_cellnuclei_30ep.yaml` | `maskdino_mambavision_cellnuclei_ours.yaml` | `dimaskdino_R50_cellnuclei_30ep.yaml` | `dimaskdino_mambavision_cellnuclei_ours_di.yaml` |
 
-Matching BUSI, Cellnuclei, and CoNSeP configs live next to these files.
-See `docs/CONFIGS.md` for the mapping from paper tables to YAML files.
+Mask DINO configurations are under `MaskDINO/configs/medical/`; DI-MaskDINO
+configurations are under `DI-MaskDINO/configs/medical/`. See
+`docs/CONFIGS.md` for the mapping between manuscript tables and configuration
+files.
 
 ## Installation
 
@@ -168,12 +175,11 @@ python MaskDINO/train_net.py --num-gpus 1 \
   --config-file MaskDINO/configs/medical/maskdino_mambavision_cellnuclei_ours.yaml
 ```
 
-DI decoder (same encoder):
+Use the same launcher with any configuration listed above:
 
 ```bash
-export PYTHONPATH="$PWD/DI-MaskDINO:$PYTHONPATH"
-python DI-MaskDINO/train_net.py --num-gpus 1 \
-  --config-file DI-MaskDINO/configs/medical/dimaskdino_mambavision_pannuke_ours_di.yaml
+scripts/train/train.sh \
+  DI-MaskDINO/configs/medical/dimaskdino_mambavision_pannuke_ours_di.yaml
 ```
 
 `scripts/train/train.sh` wraps the same commands.
@@ -207,6 +213,9 @@ python MaskDINO/tools/run_official_consep_eval.py
 PanNuke mPQ / bPQ from COCO predictions (fixed converter; class ids 0–4):
 
 ```bash
+python tools/pannuke_pq/export_gt_fold3.py \
+  --coco-json $DATA_ROOT/pannuke/annotations/test.json \
+  --out-dir gt_fold3
 python tools/pannuke_pq/convert_preds.py \
   --preds coco_instances_results.json \
   --coco-gt $DATA_ROOT/pannuke/annotations/test.json \
