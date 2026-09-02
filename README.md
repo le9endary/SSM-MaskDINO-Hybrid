@@ -1,29 +1,29 @@
-# SSM-MaskDINO
+# SSM-MaskDINO-Hybrid
 
-Public training and evaluation code for **SSM-MaskDINO** and **SSM-DI-MaskDINO**:
-a Mask DINO / DI-MaskDINO instance segmenter with a **MambaVision-T** hybrid
-backbone, **high-resolution feature routing**, and **bidirectional SSM mixing**
-in the pixel encoder.
+Hybrid SSM-Transformer MaskDINO with high-resolution feature routing and
+bidirectional state-space mixing for joint medical object detection and
+instance segmentation.
 
-This repository packages the research implementation used in the study. It
-does not introduce a new backbone. MambaVision-T is the selected public hybrid
-encoder. Our encoder-side changes are:
+## Overview
 
-1. High-resolution routing of `res2` into deformable multi-scale encoding
-   (`res2, res3, res4, res5` instead of `res3, res4, res5`).
-2. Bidirectional SSM mixing after deformable attention in all six pixel-encoder
-   layers (`USE_SSM_ENCODER`).
+SSM-MaskDINO-Hybrid extends the pixel encoder of Mask DINO and DI-MaskDINO
+with two complementary components:
 
-DI-MaskDINO is an optional decoder (`TRANSFORMER_DECODER_NAME: DIMaskDINODecoder`).
+1. **High-resolution feature routing** supplies the finest hierarchical
+   feature map to deformable multi-scale encoding, giving the query decoder
+   access to detailed spatial evidence for small and overlapping objects.
+2. **Bidirectional state-space mixing** follows deformable attention in each
+   of the six pixel-encoder layers, propagating context across the complete
+   multi-scale token sequence in both directions.
 
-## Status
+The implementation is backbone-configurable. The supplied experiments use a
+hybrid CNN-SSM-Transformer encoder, with ResNet-50 and Swin-T configurations
+provided for comparison. Both the standard Mask DINO decoder and the
+DI-MaskDINO decoder are supported.
 
-- The release includes model code, experiment configs, dataset converters,
-  evaluation tools, and automated checks.
-- Checkpoints are not committed. Link them externally when you release
-  weights.
-- Model construction, training, and inference require the CUDA environment
-  described below.
+The repository includes training and evaluation configurations for PanNuke,
+CoNSeP, BUSI, and Cellnuclei, together with dataset conversion, COCO AP,
+Dice/IoU, and PanNuke PQ evaluation tools.
 
 ## Repository layout
 

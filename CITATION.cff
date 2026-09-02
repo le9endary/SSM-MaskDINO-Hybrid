@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-title: SSM-MaskDINO
+title: SSM-MaskDINO-Hybrid
 message: If you use this software, please cite it and the upstream methods.
 type: software
 authors:
@@ -11,7 +11,6 @@ authors:
     given-names: Waqas
 license: Apache-2.0
 abstract: >-
-  Training and evaluation code for SSM-MaskDINO and SSM-DI-MaskDINO.
-  MambaVision-T is used as a public hybrid backbone. Encoder-side changes
-  are high-resolution feature routing and bidirectional SSM mixing in the
-  Mask DINO pixel encoder. DI-MaskDINO is an optional decoder.
+  Hybrid SSM-Transformer MaskDINO with high-resolution feature routing and
+  bidirectional state-space mixing for joint medical object detection and
+  instance segmentation.
