@@ -316,7 +316,7 @@ def main():
     with (OUTPUT_DIR / "protocol.json").open("w") as f:
         json.dump(protocol, f, indent=2)
 
-    print("\n=== LOCKED PROTOCOL ===")
+    print("\n=== PANNUKE THREE-FOLD PROTOCOL ===")
     for sid, s in SPLITS.items():
         sch = split_summaries[sid]["schedule"]
         print(

@@ -42,5 +42,5 @@ def test_load_four_ablation_configs():
 
 
 @pytest.mark.skipif(not torch.cuda.is_available(), reason="CUDA required for a real train step")
-def test_placeholder_gpu_train_step():
+def test_gpu_train_step_requires_compiled_extensions():
     pytest.skip("Run on a GPU machine with compiled MSDeformAttn and mambavision.")

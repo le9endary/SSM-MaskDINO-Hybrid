@@ -1,4 +1,4 @@
-"""LOCKED fair-comparison protocol vs LKCell Table 2 (arXiv:2407.18054).
+"""PanNuke three-fold protocol following LKCell Table 2 (arXiv:2407.18054).
 
 LKCell shipped config (baselines/LKCell/config.yaml):
   train_folds: [0], val_folds: [1], test_folds: [2]
@@ -29,7 +29,7 @@ SPLITS: dict[str, dict[str, str]] = {
     "c": {"train": "fold3", "val": "fold1", "test": "fold2"},
 }
 
-# Training schedule (same 80%/93% step fractions as the locked PanNuke runs)
+# Training schedule (same 80%/93% step fractions as the PanNuke runs)
 BATCH_SIZE = 4
 # LKCell README: 100 epochs, latest ckpt; config.yaml uses 130. Default fair try = 100.
 DEFAULT_EPOCHS = 100
@@ -50,5 +50,5 @@ def max_iter(n_train: int, epochs: int = DEFAULT_EPOCHS, batch: int = BATCH_SIZE
 
 
 def lr_steps(max_iter_: int) -> tuple[int, int]:
-    """80% and 93% of MAX_ITER (locked PanNuke schedule)."""
+    """80% and 93% of MAX_ITER (PanNuke schedule)."""
     return int(0.80 * max_iter_), int(0.93 * max_iter_)

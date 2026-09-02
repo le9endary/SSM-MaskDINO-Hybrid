@@ -1,4 +1,4 @@
-# MambaVision-T full model on BUSI: F2 routing + BiMambaMixer — NO res6
+# MambaVision-T full model on BUSI: F2 routing + BiMambaMixer
 # Routed (res2-res5) + USE_SSM_ENCODER true | DN off
 
 _BASE_: "../coco/instance-segmentation/maskdino_R50_bs16_50ep_3s_dowsample1_2048.yaml"
@@ -6,7 +6,7 @@ _BASE_: "../coco/instance-segmentation/maskdino_R50_bs16_50ep_3s_dowsample1_2048
 MODEL:
   META_ARCHITECTURE: "MaskDINO"
   BACKBONE:
-    NAME: "MambaVisionBackbone"
+    NAME: "build_mambavision_backbone"
     FREEZE_AT: 0
   WEIGHTS: ""
 

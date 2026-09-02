@@ -1,6 +1,6 @@
 # SSM-DI-MaskDINO on BUSI — Ours 3 + DI decoder
 #
-# Fair match to locked Ours (maskdino_mambavision_busi_ours.yaml):
+# Fair match to final SSM-MaskDINO (maskdino_mambavision_busi_ours.yaml):
 #   452 train / 131 test, 256², bs=4, 30ep → 3390 iters, Q=200, DN off,
 #   F2–F5 + BiMamba, NUM_CLASSES=1, DETECTIONS_PER_IMAGE=10
 # DI kept: DIMaskDINODecoder + FIRST_SELECTED_QUERIES=400

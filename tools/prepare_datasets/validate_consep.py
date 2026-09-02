@@ -3,8 +3,7 @@
 Validate CoNSeP COCO conversion + Detectron2 registration.
 
 Writes visual overlays under $DATA_ROOT/consep/meta/validation_viz/ for manual
-inspection.
-Does NOT train or spend Modal credits.
+inspection. This command performs data validation only.
 """
 
 from __future__ import annotations

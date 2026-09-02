@@ -2,15 +2,14 @@
 MambaVision-Tiny backbone wrapper for MaskDINO.
 
 Registers MambaVision-Tiny as a Detectron2-compatible Backbone. The returned
-feature maps are selected from the experiment config, so the locked F2--F5
-model does not accidentally compute or expose res6.
+feature maps are selected from the experiment config, so the four-level model
+does not compute or expose unused stages.
 
 Shape-verified for 256x256 input (PanNuke patch size):
   res2: [B, 80,  64, 64]  stride 4   <- patch_embed output
   res3: [B, 160, 32, 32]  stride 8   <- levels[0] output (downsamples 4->8)
   res4: [B, 320, 16, 16]  stride 16  <- levels[1] output (downsamples 8->16)
   res5: [B, 640,  8,  8]  stride 32  <- levels[2] output (downsamples 16->32)
-  res6: [B, 640,  8,  8]  stride 32  <- levels[3] output (stride-32, extra Mamba processing)
 """
 
 import os
@@ -44,9 +43,8 @@ class MambaVisionBackbone(Backbone):
     """
 
     # Exact channel widths and strides confirmed by shape-verification script.
-    # res6 is levels[3] output: same spatial size as res5 but richer Mamba features.
-    _CHANNELS = {"res2": 80, "res3": 160, "res4": 320, "res5": 640, "res6": 640}
-    _STRIDES  = {"res2":  4, "res3":   8, "res4":  16, "res5":  32, "res6":  32}
+    _CHANNELS = {"res2": 80, "res3": 160, "res4": 320, "res5": 640}
+    _STRIDES  = {"res2":  4, "res3":   8, "res4":  16, "res5":  32}
 
     def __init__(
         self,
@@ -167,12 +165,6 @@ class MambaVisionBackbone(Backbone):
         x = self.mambavision.levels[2](x)
         if "res5" in self._out_features:
             outputs["res5"] = x
-
-        # res6 is optional. Do not execute stage 3 for the locked F2--F5 model:
-        # it is not consumed there and needlessly increases memory and compute.
-        if "res6" in self._out_features:
-            x = self.mambavision.levels[3](x)
-            outputs["res6"] = x
 
         return outputs
     # ------------------------------------------------------------------

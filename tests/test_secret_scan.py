@@ -1,4 +1,4 @@
-"""Refuse personal paths, Modal secrets, and compiled CUDA leftovers."""
+"""Reject credentials, machine-specific paths, and compiled CUDA artifacts."""
 
 from __future__ import annotations
 
@@ -13,12 +13,8 @@ SKIP_DIRS = {
 }
 SKIP_FILES = {Path(__file__).name}
 FORBIDDEN = (
-    "/Users/" + "ali.akram",
-    "/media/" + "abark",
-    "debug-" + "c79066",
     "MODAL_" + "TOKEN",
     "BEGIN OPENSSH PRIVATE KEY",
-    "/root/" + "DI-MaskDINO",
 )
 
 

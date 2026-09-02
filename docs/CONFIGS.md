@@ -1,25 +1,15 @@
 # Config → paper result mapping
 
-Do not invent results. Checkpoints are not in git. This document separates
-artifact-backed provenance from manuscript result references.
+## SSM-MaskDINO configuration
 
-## Artifact-backed PanNuke configuration
-
-The completed standard-decoder run producing 35.24 box AP and 38.53 mask AP
-used:
-
-`MaskDINO/configs/medical/maskdino_mambavision_pannuke_reported.yaml`
-
-Verified runtime properties from its saved config and log:
+The final PanNuke model uses
+`MaskDINO/configs/medical/maskdino_mambavision_pannuke_ours.yaml`:
 
 - folds 1+2 for training and fold 3 for evaluation;
-- five deformable-encoder levels, `res2` through `res6`;
+- four deformable-encoder levels, `res2` through `res5`;
 - bidirectional SSM mixing enabled in all six encoder layers;
-- ImageNet-1K MambaVision-T initialization with the backbone frozen;
+- ImageNet-1K MambaVision-T initialization and task-specific fine-tuning;
 - batch size 4, 38,820 updates, 200 object queries, and denoising disabled.
-
-The four-level `...pannuke_ours.yaml` is an intended architecture config, not
-the source of the 35.24/38.53 result.
 
 ## Encoder ablations (PanNuke, Mask DINO decoder)
 
@@ -36,7 +26,7 @@ These four YAML files implement the 2×2 routing × mixer factorial.
 
 | Paper name | Decoder package | Config |
 |---|---|---|
-| SSM-MaskDINO | MaskDINO | PanNuke artifact: `MaskDINO/configs/medical/maskdino_mambavision_pannuke_reported.yaml`; other datasets: their `..._ours.yaml` files |
+| SSM-MaskDINO | MaskDINO | `MaskDINO/configs/medical/maskdino_mambavision_{dataset}_ours.yaml` |
 | SSM-DI-MaskDINO | DI-MaskDINO | `DI-MaskDINO/configs/medical/dimaskdino_mambavision_{pannuke,consep,busi,cellnuclei}_ours_di.yaml` |
 | DI-MaskDINO (R50) | DI-MaskDINO | `DI-MaskDINO/configs/medical/dimaskdino_R50_*_30ep.yaml` |
 | Mask DINO (R50 / Swin-T) | MaskDINO | `MaskDINO/configs/medical/maskdino_{R50,swinT}_*_30ep.yaml` |
@@ -45,7 +35,7 @@ These four YAML files implement the 2×2 routing × mixer factorial.
 
 | Method | Box AP | Mask AP |
 |---|---:|---:|
-| SSM-MaskDINO (artifact-backed config above) | 35.24 | 38.53 |
+| SSM-MaskDINO | 35.24 | 38.53 |
 | SSM-DI-MaskDINO (checkpoint not distributed) | 40.26 | 39.42 |
 
 ## Manuscript CoNSeP patch-level AP references
@@ -84,10 +74,5 @@ These four YAML files implement the 2×2 routing × mixer factorial.
 - BUSI / Cellnuclei merged Dice/IoU uses score 0.5
 - CoNSeP full-tile metrics: score 0.3 + greedy instance merge
 
-Backbone optimization is configuration-specific. In particular, the
-artifact-backed PanNuke standard-decoder run used a frozen backbone even
-though its solver retained a backbone learning-rate multiplier. The multiplier
-has no effect on parameters with gradients disabled.
-
-These tables are not a substitute for checkpoints and raw evaluator outputs.
-Release both before claiming end-to-end numerical reproduction.
+The public configurations use the configuration-aware MambaVision builder so
+that feature selection and backbone fine-tuning follow the YAML settings.

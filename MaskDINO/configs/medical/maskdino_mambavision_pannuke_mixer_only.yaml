@@ -1,12 +1,12 @@
 # PanNuke mixer-only — F3–F5 encoder + BiMambaMixer, NO F2 routing, DN off, 4 levels
-# Factorial ablation missing cell. Locked protocol: writeup/bspc_submission/protocol_locked.md
+# Mixer-only ablation.
 
 _BASE_: "../coco/instance-segmentation/maskdino_R50_bs16_50ep_3s_dowsample1_2048.yaml"
 
 MODEL:
   META_ARCHITECTURE: "MaskDINO"
   BACKBONE:
-    NAME: "MambaVisionBackbone"
+    NAME: "build_mambavision_backbone"
     FREEZE_AT: 0
   WEIGHTS: ""
 

@@ -1,11 +1,11 @@
-# MambaVision-T full model on Cellnuclei: F2 routing + BiMambaMixer — NO res6
+# MambaVision-T full model on Cellnuclei: F2 routing + BiMambaMixer
 
 _BASE_: "../coco/instance-segmentation/maskdino_R50_bs16_50ep_3s_dowsample1_2048.yaml"
 
 MODEL:
   META_ARCHITECTURE: "MaskDINO"
   BACKBONE:
-    NAME: "MambaVisionBackbone"
+    NAME: "build_mambavision_backbone"
     FREEZE_AT: 0
   WEIGHTS: ""
 

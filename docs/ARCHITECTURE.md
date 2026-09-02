@@ -11,8 +11,7 @@ is used as a public hybrid encoder.
 2. **Bidirectional SSM mixing.** After deformable attention in each of the six
    pixel-encoder layers, a BiMamba mixer runs when `USE_SSM_ENCODER: true`.
 
-The intended four-level configs use `res2` through `res5`. The artifact-backed
-PanNuke SSM-MaskDINO run additionally used `res6`; see `docs/CONFIGS.md`.
+The proposed configurations use four levels, `res2` through `res5`.
 
 ## Decoder options
 

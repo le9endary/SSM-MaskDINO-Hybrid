@@ -1,4 +1,4 @@
-# CoNSeP — locked Ours (HoVer-Net 256² patches, official 27/14 tile split)
+# CoNSeP — final SSM-MaskDINO (HoVer-Net 256² patches, official 27/14 tile split)
 # Train-only schedule: EVAL_PERIOD=0 (eval later when credits allow)
 
 _BASE_: "../../coco/instance-segmentation/maskdino_R50_bs16_50ep_3s_dowsample1_2048.yaml"

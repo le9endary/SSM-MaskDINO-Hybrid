@@ -1,6 +1,6 @@
 # SSM-DI-MaskDINO on Cellnuclei — Ours 3 + DI decoder
 #
-# Fair match to locked Ours (maskdino_mambavision_cellnuclei_ours.yaml):
+# Fair match to final SSM-MaskDINO (maskdino_mambavision_cellnuclei_ours.yaml):
 #   469 train / 134 test, 256², bs=4, 30ep → 3540 iters, Q=350, DN off,
 #   F2–F5 + BiMamba, NUM_CLASSES=1, DETECTIONS_PER_IMAGE=350
 # DI kept: DIMaskDINODecoder + FIRST_SELECTED_QUERIES=700

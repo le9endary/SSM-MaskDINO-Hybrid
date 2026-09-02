@@ -1,4 +1,4 @@
-# MambaVision-T + F2 routing ONLY on BUSI — NO res6
+# MambaVision-T + F2 routing ONLY on BUSI
 # Matches fair PanNuke ablation: pannuke_ablate_res2enc_only (res2-res5 encoder, 4 levels)
 # DN off | 452/4*30 = 3390 iters
 
@@ -7,7 +7,7 @@ _BASE_: "../coco/instance-segmentation/maskdino_R50_bs16_50ep_3s_dowsample1_2048
 MODEL:
   META_ARCHITECTURE: "MaskDINO"
   BACKBONE:
-    NAME: "MambaVisionBackbone"
+    NAME: "build_mambavision_backbone"
     FREEZE_AT: 0
   WEIGHTS: ""
 

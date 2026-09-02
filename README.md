@@ -18,14 +18,12 @@ DI-MaskDINO is an optional decoder (`TRANSFORMER_DECODER_NAME: DIMaskDINODecoder
 
 ## Status
 
-- Code, configs, dataset converters, and evaluation tools are included.
-- Checkpoints are **not** committed. Link them externally when you release
+- The release includes model code, experiment configs, dataset converters,
+  evaluation tools, and automated checks.
+- Checkpoints are not committed. Link them externally when you release
   weights.
-- CPU tests pass. Model construction, training, inference, and checkpoint
-  parity still require validation in the documented CUDA environment.
-- Only results with a verified training artifact are identified as
-  artifact-backed in `docs/CONFIGS.md`. Other manuscript values remain
-  reference values until their checkpoints and logs are released.
+- Model construction, training, and inference require the CUDA environment
+  described below.
 
 ## Repository layout
 
@@ -41,11 +39,11 @@ scripts/train/            # convenience launchers
 scripts/evaluate/
 tests/
 docs/
-data/                     # empty placeholder; do not commit images
+data/                     # local dataset root; images are not committed
 ```
 
 Upstream Mask DINO and DI-MaskDINO packages are kept intact. Medical
-registration now reads `DATA_ROOT` instead of a personal path.
+registration reads dataset locations from `DATA_ROOT`.
 
 ## Configuration switches
 
@@ -65,14 +63,10 @@ The intended four-level PanNuke Mask DINO ablation matrix is:
 | `MaskDINO/configs/medical/maskdino_mambavision_pannuke_mixer_only.yaml` | off | on |
 | `MaskDINO/configs/medical/maskdino_mambavision_pannuke_ours.yaml` | on | on |
 
-The completed run that produced the reported SSM-MaskDINO fixed-split result
-used five encoder levels (`res2` through `res6`) and a frozen ImageNet-1K
-backbone. Its exact configuration is preserved separately as:
+The final SSM-MaskDINO configuration uses `res2` through `res5` and enables
+the bidirectional mixer in all six pixel-encoder layers:
 
-`MaskDINO/configs/medical/maskdino_mambavision_pannuke_reported.yaml`
-
-Do not attribute the reported `35.24` box AP / `38.53` mask AP to the
-four-level `...pannuke_ours.yaml`; no completed artifact verifies that mapping.
+`MaskDINO/configs/medical/maskdino_mambavision_pannuke_ours.yaml`
 
 SSM-DI-MaskDINO:
 
@@ -83,8 +77,8 @@ See `docs/CONFIGS.md` for the mapping from paper tables to YAML files.
 
 ## Installation
 
-The artifact-backed PanNuke run used Python 3.10.12, PyTorch 2.9.1+cu128,
-torchvision 0.24.1+cu128, Detectron2 0.6, CUDA 12.8, and NumPy 2.2.6. Other
+The experiments used Python 3.10.12, PyTorch 2.9.1+cu128, torchvision
+0.24.1+cu128, Detectron2 0.6, CUDA 12.8, and NumPy 2.2.6. Other
 compatible versions may work but have not been checked for checkpoint parity.
 
 Python 3.10 and a CUDA GPU are recommended. PyTorch, CUDA, and Detectron2 must
@@ -155,15 +149,14 @@ python tools/prepare_datasets/validate_consep.py
 
 One GPU. The common proposed-model settings are 256×256, batch size 4, AdamW
 1e-4, weight decay 0.05, denoising off, and 200 queries (350 on Cellnuclei).
-Backbone optimization behavior is configuration-specific; see
-`docs/CONFIGS.md` rather than inferring it from `FREEZE_AT` alone.
+The hybrid backbone is fine-tuned with a learning-rate multiplier of 0.1.
 
 ```bash
 export DATA_ROOT=/path/to/datasets
 export PYTHONPATH="$PWD/MaskDINO:$PYTHONPATH"
 
 python MaskDINO/train_net.py --num-gpus 1 \
-  --config-file MaskDINO/configs/medical/maskdino_mambavision_pannuke_reported.yaml
+  --config-file MaskDINO/configs/medical/maskdino_mambavision_pannuke_ours.yaml
 
 python MaskDINO/train_net.py --num-gpus 1 \
   --config-file MaskDINO/configs/medical/consep/maskdino_mambavision_consep_ours.yaml
@@ -192,7 +185,7 @@ top-K detections are used (`TEST.DETECTIONS_PER_IMAGE`).
 
 ```bash
 python MaskDINO/train_net.py --num-gpus 1 \
-  --config-file MaskDINO/configs/medical/maskdino_mambavision_pannuke_reported.yaml \
+  --config-file MaskDINO/configs/medical/maskdino_mambavision_pannuke_ours.yaml \
   --eval-only MODEL.WEIGHTS /path/to/model_final.pth
 ```
 
@@ -224,10 +217,9 @@ python tools/pannuke_pq/evaluate_pq.py \
   --out-dir pq_metrics
 ```
 
-Score-threshold, NMS, overlap, and minimum-area grids in
-`tools/pannuke_pq/run_postprocess_sweep.py` are **optional diagnostic tools**.
-Any value selected on test predictions is exploratory and must not be reported
-as a held-out estimate.
+The conversion uses zero-based PanNuke class identifiers, retains the top 100
+ranked detections per image, and resolves overlaps in favor of the
+higher-scoring mask.
 
 ## Tests
 

@@ -56,7 +56,6 @@ def test_higher_score_keeps_first_pixels(tmp_path):
         out,
         score_thresh=0.0,
         max_dets_per_image=10,
-        overlap_policy="higher_score_wins",
         h=h,
         w=w,
         c=5,

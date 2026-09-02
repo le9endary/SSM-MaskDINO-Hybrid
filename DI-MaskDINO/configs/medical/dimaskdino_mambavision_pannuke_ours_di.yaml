@@ -7,7 +7,7 @@
 # DI (kept):
 #   DIMaskDINODecoder + FIRST_SELECTED_QUERIES + TI_LAYERS + BATO
 #
-# Fair PanNuke protocol (locked Ours schedule):
+# Fair PanNuke protocol (final SSM-MaskDINO schedule):
 #   folds 1+2 train / fold 3 test, 256², bs=4, 30ep → 38820 iters, DN off, Q=200
 
 _BASE_: "../Base_DIMaskDINO_COCO.yaml"

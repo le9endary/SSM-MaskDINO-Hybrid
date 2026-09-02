@@ -1,4 +1,4 @@
-"""Paper ablation YAML flags must match protocol_locked.md."""
+"""Verify the routing and mixer configurations used in the ablation study."""
 
 from __future__ import annotations
 
@@ -68,13 +68,13 @@ def test_res2_not_in_baseline_deformable_list():
     assert "res2" not in feats
 
 
-def test_artifact_backed_pannuke_config_is_not_four_level_alias():
-    cfg = _load(MED / "maskdino_mambavision_pannuke_reported.yaml")
+def test_final_pannuke_config_uses_four_levels_and_builder():
+    cfg = _load(MED / "maskdino_mambavision_pannuke_ours.yaml")
     head = cfg["MODEL"]["SEM_SEG_HEAD"]
-    expected = ["res2", "res3", "res4", "res5", "res6"]
+    expected = ["res2", "res3", "res4", "res5"]
     assert list(head["IN_FEATURES"]) == expected
     assert list(head["DEFORMABLE_TRANSFORMER_ENCODER_IN_FEATURES"]) == expected
-    assert head["NUM_FEATURE_LEVELS"] == 5
-    assert head["TOTAL_NUM_FEATURE_LEVELS"] == 5
+    assert head["NUM_FEATURE_LEVELS"] == 4
+    assert head["TOTAL_NUM_FEATURE_LEVELS"] == 4
     assert head["USE_SSM_ENCODER"] is True
-    assert cfg["MODEL"]["BACKBONE"]["NAME"] == "MambaVisionBackbone"
+    assert cfg["MODEL"]["BACKBONE"]["NAME"] == "build_mambavision_backbone"

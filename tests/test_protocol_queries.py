@@ -1,4 +1,4 @@
-"""Locked protocol query counts."""
+"""Verify object-query counts used by the experiment configurations."""
 
 from __future__ import annotations
 

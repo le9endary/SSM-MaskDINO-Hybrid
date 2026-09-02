@@ -1,7 +1,7 @@
 # Datasets
 
-This directory is a placeholder. Converted images and JSON annotations belong
-here (or in `$DATA_ROOT`) and must not be committed.
+Store converted images and JSON annotations here or set `DATA_ROOT` to an
+external dataset directory. Dataset files are excluded from version control.
 
 ```
 pannuke/

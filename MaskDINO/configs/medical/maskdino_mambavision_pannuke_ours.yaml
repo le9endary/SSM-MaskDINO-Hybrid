@@ -1,12 +1,11 @@
-# PanNuke full model — F2–F5 routing + BiMambaMixer, DN off, 4 levels, NO res6
-# Locked protocol: writeup/bspc_submission/protocol_locked.md
+# PanNuke full model — F2–F5 routing + BiMambaMixer, DN off, 4 levels
 
 _BASE_: "../coco/instance-segmentation/maskdino_R50_bs16_50ep_3s_dowsample1_2048.yaml"
 
 MODEL:
   META_ARCHITECTURE: "MaskDINO"
   BACKBONE:
-    NAME: "MambaVisionBackbone"
+    NAME: "build_mambavision_backbone"
     FREEZE_AT: 0
   WEIGHTS: ""
 
