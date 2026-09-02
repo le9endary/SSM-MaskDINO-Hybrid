@@ -13,14 +13,15 @@ The final PanNuke model uses
 
 ## Encoder ablations (PanNuke, Mask DINO decoder)
 
-These four YAML files implement the 2×2 routing × mixer factorial.
+The component analysis uses the public launcher so each experiment differs
+only in high-resolution routing and bidirectional SSM mixing.
 
-| Name | File | Routing | Mixer |
+| Name | Command options | Routing | Mixer |
 |---|---|---|---|
-| Hybrid baseline | `MaskDINO/configs/medical/maskdino_mambavision_pannuke_baseline.yaml` | F3–F5 | off |
-| Routed | `MaskDINO/configs/medical/maskdino_mambavision_pannuke_routed.yaml` | F2–F5 | off |
-| Mixer-only | `MaskDINO/configs/medical/maskdino_mambavision_pannuke_mixer_only.yaml` | F3–F5 | on |
-| SSM-MaskDINO | `MaskDINO/configs/medical/maskdino_mambavision_pannuke_ours.yaml` | F2–F5 | on |
+| Hybrid baseline | `--no-routing --no-ssm-mixer` | F3–F5 | off |
+| Routed | `--routing --no-ssm-mixer` | F2–F5 | off |
+| Mixer-only | `--no-routing --ssm-mixer` | F3–F5 | on |
+| SSM-MaskDINO | default | F2–F5 | on |
 
 ## Main models
 

@@ -16,7 +16,7 @@ The proposed configurations use four levels, `res2` through `res5`.
 ## Decoder options
 
 - **SSM-MaskDINO:** Mask DINO decoder (`MaskDINO/`).
-- **SSM-DI-MaskDINO:** DI-MaskDINO decoder (`DI-MaskDINO/`), same encoder.
+- **SSM-DI-MaskDINO:** DI-MaskDINO decoder (`DI-MaskDINO/`) with our encoder.
 
 Keep the two packages separate. They are not merged.
 

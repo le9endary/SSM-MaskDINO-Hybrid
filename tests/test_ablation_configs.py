@@ -1,4 +1,4 @@
-"""Verify the routing and mixer configurations used in the ablation study."""
+"""Verify the encoder configuration and public ablation switches."""
 
 from __future__ import annotations
 
@@ -26,29 +26,6 @@ def _encoder(cfg: dict):
     )
 
 
-def test_four_pannuke_ablations():
-    cases = {
-        "maskdino_mambavision_pannuke_baseline.yaml": (
-            ["res3", "res4", "res5"],
-            False,
-        ),
-        "maskdino_mambavision_pannuke_routed.yaml": (
-            ["res2", "res3", "res4", "res5"],
-            False,
-        ),
-        "maskdino_mambavision_pannuke_mixer_only.yaml": (
-            ["res3", "res4", "res5"],
-            True,
-        ),
-        "maskdino_mambavision_pannuke_ours.yaml": (
-            ["res2", "res3", "res4", "res5"],
-            True,
-        ),
-    }
-    for name, expected in cases.items():
-        assert _encoder(_load(MED / name)) == expected
-
-
 def test_di_ours_uses_di_decoder_and_full_encoder():
     cfg = _load(
         ROOT
@@ -61,11 +38,6 @@ def test_di_ours_uses_di_decoder_and_full_encoder():
     assert feats == ["res2", "res3", "res4", "res5"]
     assert mixer is True
     assert cfg["MODEL"]["MaskDINO"]["TRANSFORMER_DECODER_NAME"] == "DIMaskDINODecoder"
-
-
-def test_res2_not_in_baseline_deformable_list():
-    feats, _ = _encoder(_load(MED / "maskdino_mambavision_pannuke_baseline.yaml"))
-    assert "res2" not in feats
 
 
 def test_final_pannuke_config_uses_four_levels_and_builder():
