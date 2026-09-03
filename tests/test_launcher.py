@@ -12,7 +12,7 @@ def arguments(**changes):
         "action": "train",
         "dataset": "pannuke",
         "decoder": "maskdino",
-        "backbone": "hybrid",
+        "backbone": "mambavision",
         "routing": None,
         "ssm_mixer": None,
         "weights": None,
@@ -25,12 +25,11 @@ def arguments(**changes):
 
 
 @pytest.mark.parametrize("dataset", run.DATASETS)
-def test_default_selects_our_dataset_configuration(dataset):
+def test_default_selects_ssm_maskdino_configuration(dataset):
     command, _ = run.build_command(arguments(dataset=dataset))
     config = Path(command[command.index("--config-file") + 1])
     assert config.is_file()
-    assert "mambavision" in config.name
-    assert "ours" in config.name
+    assert "ssm_maskdino" in config.name or "ssm_di_maskdino" in config.name
     values = yaml.safe_load(config.read_text())
     head = values["MODEL"]["SEM_SEG_HEAD"]
     assert head["DEFORMABLE_TRANSFORMER_ENCODER_IN_FEATURES"] == [
@@ -54,6 +53,11 @@ def test_maskdino_baselines_are_available_for_each_dataset(dataset, backbone):
     command, _ = run.build_command(arguments(dataset=dataset, backbone=backbone))
     config = Path(command[command.index("--config-file") + 1])
     assert config.is_file()
+
+def test_hybrid_backbone_alias_selects_ssm_maskdino():
+    command, _ = run.build_command(arguments(backbone="hybrid"))
+    config = Path(command[command.index("--config-file") + 1])
+    assert config.name == "ssm_maskdino_pannuke.yaml"
 
 
 def test_component_switches_become_detectron_overrides():

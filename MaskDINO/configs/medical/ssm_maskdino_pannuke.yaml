@@ -1,24 +1,17 @@
-# SSM-DI-MaskDINO on Cellnuclei — Ours 3 + DI decoder
-#
-# Fair match to final SSM-MaskDINO (maskdino_mambavision_cellnuclei_ours.yaml):
-#   469 train / 134 test, 256², bs=4, 30ep → 3540 iters, Q=350, DN off,
-#   F2–F5 + BiMamba, NUM_CLASSES=1, DETECTIONS_PER_IMAGE=350
-# DI kept: DIMaskDINODecoder + FIRST_SELECTED_QUERIES=700
-#
-# Eval: PolypEvaluator Dice/IoU (merged binary masks, score≥0.5)
-# EVAL_PERIOD=0 → one final eval after train
+# SSM-MaskDINO on PanNuke — F2–F5 routing, BiMamba mixer, DN off, 4 levels
 
-_BASE_: "../Base_DIMaskDINO_COCO.yaml"
+_BASE_: "../coco/instance-segmentation/maskdino_R50_bs16_50ep_3s_dowsample1_2048.yaml"
 
 MODEL:
   META_ARCHITECTURE: "MaskDINO"
   BACKBONE:
     NAME: "build_mambavision_backbone"
+    MAMBAVISION_VARIANT: "T"
     FREEZE_AT: 0
   WEIGHTS: ""
 
   SEM_SEG_HEAD:
-    NUM_CLASSES: 1
+    NUM_CLASSES: 5
     IN_FEATURES: ["res2", "res3", "res4", "res5"]
     DEFORMABLE_TRANSFORMER_ENCODER_IN_FEATURES: ["res2", "res3", "res4", "res5"]
     NUM_FEATURE_LEVELS: 4
@@ -26,18 +19,14 @@ MODEL:
     USE_SSM_ENCODER: true
 
   MaskDINO:
-    TRANSFORMER_DECODER_NAME: "DIMaskDINODecoder"
-    NUM_OBJECT_QUERIES: 350
-    FIRST_SELECTED_QUERIES: 700
-    NUM_GUIDING_TOKENS: 50
-    TI_LAYERS: 2
+    NUM_OBJECT_QUERIES: 200
     DN: "no"
     DN_NUM: 0
     TRAIN_NUM_POINTS: 6272
 
 DATASETS:
-  TRAIN: ("cellnuclei_train",)
-  TEST:  ("cellnuclei_test",)
+  TRAIN: ("pannuke_train",)
+  TEST:  ("pannuke_test",)
 
 INPUT:
   IMAGE_SIZE: 256
@@ -55,10 +44,10 @@ DATALOADER:
 SOLVER:
   IMS_PER_BATCH: 4
   BASE_LR: 0.0001
-  MAX_ITER: 3540
-  STEPS: (2832, 3292)
+  MAX_ITER: 38820
+  STEPS: (31056, 36103)
   WARMUP_FACTOR: 1.0
-  WARMUP_ITERS: 100
+  WARMUP_ITERS: 200
   WEIGHT_DECAY: 0.05
   OPTIMIZER: "ADAMW"
   BACKBONE_MULTIPLIER: 0.1
@@ -71,7 +60,7 @@ SOLVER:
     ENABLED: True
 
 TEST:
-  EVAL_PERIOD: 0
-  DETECTIONS_PER_IMAGE: 350
+  EVAL_PERIOD: 1000
+  DETECTIONS_PER_IMAGE: 300
 
-OUTPUT_DIR: "output/dimaskdino_mambavision_cellnuclei_ours_di_30ep"
+OUTPUT_DIR: "output/ssm_maskdino_pannuke"

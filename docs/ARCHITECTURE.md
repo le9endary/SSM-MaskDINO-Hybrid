@@ -1,7 +1,8 @@
 # Architecture notes
 
-This repository does not propose a new backbone. **MambaVision-T** (ImageNet-1K)
-is used as a public hybrid encoder.
+This repository uses **MambaVision-T (Tiny)** only as the encoder backbone
+(ImageNet-1K, [nvidia/MambaVision-T-1K](https://huggingface.co/nvidia/MambaVision-T-1K)).
+Other MambaVision sizes are rejected at config load time.
 
 ## Encoder-side changes (this work)
 
@@ -16,7 +17,7 @@ The proposed configurations use four levels, `res2` through `res5`.
 ## Decoder options
 
 - **SSM-MaskDINO:** Mask DINO decoder (`MaskDINO/`).
-- **SSM-DI-MaskDINO:** DI-MaskDINO decoder (`DI-MaskDINO/`) with our encoder.
+- **SSM-DI-MaskDINO:** DI-MaskDINO decoder (`DI-MaskDINO/`) with the same encoder.
 
 Keep the two packages separate. They are not merged.
 

@@ -20,32 +20,32 @@ def _load(path: Path) -> dict:
 def test_query_counts():
     cases = [
         (
-            ROOT / "MaskDINO/configs/medical/maskdino_mambavision_pannuke_ours.yaml",
+            ROOT / "MaskDINO/configs/medical/ssm_maskdino_pannuke.yaml",
             200,
             None,
         ),
         (
-            ROOT / "MaskDINO/configs/medical/consep/maskdino_mambavision_consep_ours.yaml",
+            ROOT / "MaskDINO/configs/medical/consep/ssm_maskdino_consep.yaml",
             200,
             None,
         ),
         (
-            ROOT / "MaskDINO/configs/medical/maskdino_mambavision_busi_ours.yaml",
+            ROOT / "MaskDINO/configs/medical/ssm_maskdino_busi.yaml",
             200,
             None,
         ),
         (
-            ROOT / "MaskDINO/configs/medical/maskdino_mambavision_cellnuclei_ours.yaml",
+            ROOT / "MaskDINO/configs/medical/ssm_maskdino_cellnuclei.yaml",
             350,
             None,
         ),
         (
-            ROOT / "DI-MaskDINO/configs/medical/dimaskdino_mambavision_pannuke_ours_di.yaml",
+            ROOT / "DI-MaskDINO/configs/medical/ssm_di_maskdino_pannuke.yaml",
             200,
             400,
         ),
         (
-            ROOT / "DI-MaskDINO/configs/medical/dimaskdino_mambavision_cellnuclei_ours_di.yaml",
+            ROOT / "DI-MaskDINO/configs/medical/ssm_di_maskdino_cellnuclei.yaml",
             350,
             700,
         ),

@@ -29,6 +29,9 @@ def add_maskdino_config(cfg):
     cfg.SOLVER.OPTIMIZER = "ADAMW"
     cfg.SOLVER.BACKBONE_MULTIPLIER = 0.1
 
+    # MambaVision backbone (SSM-MaskDINO): T variant only
+    cfg.MODEL.BACKBONE.MAMBAVISION_VARIANT = "T"
+
     # MaskDINO model config
     cfg.MODEL.MaskDINO = CN()
     cfg.MODEL.MaskDINO.LEARN_TGT = False

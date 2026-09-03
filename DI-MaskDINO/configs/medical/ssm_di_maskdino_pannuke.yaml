@@ -1,11 +1,13 @@
-# PanNuke full model — F2–F5 routing + BiMambaMixer, DN off, 4 levels
+# SSM-DI-MaskDINO on PanNuke — MambaVision-T encoder, DI-MaskDINO decoder
+# Folds 1+2 train / fold 3 test, 256², bs=4, 30 epochs, DN off, Q=200
 
-_BASE_: "../coco/instance-segmentation/maskdino_R50_bs16_50ep_3s_dowsample1_2048.yaml"
+_BASE_: "../Base_DIMaskDINO_COCO.yaml"
 
 MODEL:
   META_ARCHITECTURE: "MaskDINO"
   BACKBONE:
     NAME: "build_mambavision_backbone"
+    MAMBAVISION_VARIANT: "T"
     FREEZE_AT: 0
   WEIGHTS: ""
 
@@ -18,7 +20,11 @@ MODEL:
     USE_SSM_ENCODER: true
 
   MaskDINO:
+    TRANSFORMER_DECODER_NAME: "DIMaskDINODecoder"
     NUM_OBJECT_QUERIES: 200
+    FIRST_SELECTED_QUERIES: 400
+    NUM_GUIDING_TOKENS: 50
+    TI_LAYERS: 2
     DN: "no"
     DN_NUM: 0
     TRAIN_NUM_POINTS: 6272
@@ -59,7 +65,7 @@ SOLVER:
     ENABLED: True
 
 TEST:
-  EVAL_PERIOD: 1000
+  EVAL_PERIOD: 0
   DETECTIONS_PER_IMAGE: 300
 
-OUTPUT_DIR: "output/mambavision_pannuke_ours"
+OUTPUT_DIR: "output/ssm_di_maskdino_pannuke"

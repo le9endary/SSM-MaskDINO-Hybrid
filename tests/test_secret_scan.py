@@ -7,6 +7,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SKIP_DIRS = {
     ".git",
+    ".venv",
     "__pycache__",
     ".pytest_cache",
     "docs",

@@ -23,7 +23,7 @@ from .position_encoding import PositionEmbeddingSine
 from ...utils.utils import _get_clones, _get_activation_fn
 from .ops.modules import MSDeformAttn
 
-# SSM-aware encoder: reuse MambaVisionMixer (same as MaskDINO Ours)
+# SSM-aware encoder: reuse MambaVisionMixer (same as MaskDINO)
 try:
     from mambavision.models.mamba_vision import MambaVisionMixer
     _MAMBA_AVAILABLE = True

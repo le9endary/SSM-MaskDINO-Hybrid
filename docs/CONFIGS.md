@@ -3,12 +3,12 @@
 ## SSM-MaskDINO configuration
 
 The final PanNuke model uses
-`MaskDINO/configs/medical/maskdino_mambavision_pannuke_ours.yaml`:
+`MaskDINO/configs/medical/ssm_maskdino_pannuke.yaml`:
 
 - folds 1+2 for training and fold 3 for evaluation;
 - four deformable-encoder levels, `res2` through `res5`;
 - bidirectional SSM mixing enabled in all six encoder layers;
-- ImageNet-1K MambaVision-T initialization and task-specific fine-tuning;
+- ImageNet-1K **MambaVision-T** initialization (`MODEL.BACKBONE.MAMBAVISION_VARIANT: T`) and task-specific fine-tuning;
 - batch size 4, 38,820 updates, 200 object queries, and denoising disabled.
 
 ## Encoder ablations (PanNuke, Mask DINO decoder)
@@ -18,7 +18,7 @@ only in high-resolution routing and bidirectional SSM mixing.
 
 | Name | Command options | Routing | Mixer |
 |---|---|---|---|
-| Hybrid baseline | `--no-routing --no-ssm-mixer` | F3–F5 | off |
+| Baseline | `--no-routing --no-ssm-mixer` | F3–F5 | off |
 | Routed | `--routing --no-ssm-mixer` | F2–F5 | off |
 | Mixer-only | `--no-routing --ssm-mixer` | F3–F5 | on |
 | SSM-MaskDINO | default | F2–F5 | on |
@@ -27,8 +27,9 @@ only in high-resolution routing and bidirectional SSM mixing.
 
 | Paper name | Decoder package | Config |
 |---|---|---|
-| SSM-MaskDINO | MaskDINO | `MaskDINO/configs/medical/maskdino_mambavision_{dataset}_ours.yaml` |
-| SSM-DI-MaskDINO | DI-MaskDINO | `DI-MaskDINO/configs/medical/dimaskdino_mambavision_{pannuke,consep,busi,cellnuclei}_ours_di.yaml` |
+| SSM-MaskDINO | MaskDINO | `MaskDINO/configs/medical/ssm_maskdino_{dataset}.yaml` |
+| SSM-MaskDINO (CoNSeP) | MaskDINO | `MaskDINO/configs/medical/consep/ssm_maskdino_consep.yaml` |
+| SSM-DI-MaskDINO | DI-MaskDINO | `DI-MaskDINO/configs/medical/ssm_di_maskdino_{dataset}.yaml` |
 | DI-MaskDINO (R50) | DI-MaskDINO | `DI-MaskDINO/configs/medical/dimaskdino_R50_*_30ep.yaml` |
 | Mask DINO (R50 / Swin-T) | MaskDINO | `MaskDINO/configs/medical/maskdino_{R50,swinT}_*_30ep.yaml` |
 

@@ -14,11 +14,18 @@ ROOT = Path(__file__).resolve().parent
 DATASETS = ("pannuke", "consep", "busi", "cellnuclei")
 
 
+def _normalize_backbone(backbone: str) -> str:
+    if backbone == "hybrid":
+        return "mambavision"
+    return backbone
+
+
 def _config_path(dataset: str, decoder: str, backbone: str) -> Path:
+    backbone = _normalize_backbone(backbone)
     if decoder == "di-maskdino":
         base = ROOT / "DI-MaskDINO" / "configs" / "medical"
-        if backbone == "hybrid":
-            name = f"dimaskdino_mambavision_{dataset}_ours_di.yaml"
+        if backbone == "mambavision":
+            name = f"ssm_di_maskdino_{dataset}.yaml"
         elif backbone == "r50":
             name = f"dimaskdino_R50_{dataset}_30ep.yaml"
         else:
@@ -28,8 +35,8 @@ def _config_path(dataset: str, decoder: str, backbone: str) -> Path:
     base = ROOT / "MaskDINO" / "configs" / "medical"
     if dataset == "consep":
         base /= "consep"
-    if backbone == "hybrid":
-        name = f"maskdino_mambavision_{dataset}_ours.yaml"
+    if backbone == "mambavision":
+        name = f"ssm_maskdino_{dataset}.yaml"
     elif backbone == "r50":
         name = f"maskdino_R50_{dataset}_30ep.yaml"
     else:
@@ -94,8 +101,8 @@ def build_command(args: argparse.Namespace) -> tuple[list[str], dict[str, str]]:
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description=(
-            "Train or evaluate SSM-MaskDINO. The default architecture is our "
-            "hybrid encoder with high-resolution routing and bidirectional SSM mixing."
+            "Train or evaluate SSM-MaskDINO. The default encoder is "
+            "MambaVision-T with high-resolution routing and bidirectional SSM mixing."
         )
     )
     parser.add_argument("action", choices=("train", "evaluate"))
@@ -103,7 +110,12 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--decoder", choices=("maskdino", "di-maskdino"), default="maskdino"
     )
-    parser.add_argument("--backbone", choices=("hybrid", "r50", "swin"), default="hybrid")
+    parser.add_argument(
+        "--backbone",
+        choices=("mambavision", "hybrid", "r50", "swin"),
+        default="mambavision",
+        help="mambavision = MambaVision-T encoder (SSM-MaskDINO); hybrid is a deprecated alias",
+    )
     parser.add_argument(
         "--routing",
         action=argparse.BooleanOptionalAction,

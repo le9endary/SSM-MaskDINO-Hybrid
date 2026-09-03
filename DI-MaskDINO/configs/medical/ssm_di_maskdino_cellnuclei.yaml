@@ -1,11 +1,13 @@
-# MambaVision-T full model on Cellnuclei: F2 routing + BiMambaMixer
+# SSM-DI-MaskDINO on Cellnuclei — MambaVision-T encoder, DI-MaskDINO decoder
+# 469 train / 134 test, 256², bs=4, 30 epochs, Q=350, DN off, NUM_CLASSES=1
 
-_BASE_: "../coco/instance-segmentation/maskdino_R50_bs16_50ep_3s_dowsample1_2048.yaml"
+_BASE_: "../Base_DIMaskDINO_COCO.yaml"
 
 MODEL:
   META_ARCHITECTURE: "MaskDINO"
   BACKBONE:
     NAME: "build_mambavision_backbone"
+    MAMBAVISION_VARIANT: "T"
     FREEZE_AT: 0
   WEIGHTS: ""
 
@@ -18,7 +20,11 @@ MODEL:
     USE_SSM_ENCODER: true
 
   MaskDINO:
+    TRANSFORMER_DECODER_NAME: "DIMaskDINODecoder"
     NUM_OBJECT_QUERIES: 350
+    FIRST_SELECTED_QUERIES: 700
+    NUM_GUIDING_TOKENS: 50
+    TI_LAYERS: 2
     DN: "no"
     DN_NUM: 0
     TRAIN_NUM_POINTS: 6272
@@ -59,7 +65,7 @@ SOLVER:
     ENABLED: True
 
 TEST:
-  EVAL_PERIOD: 500
+  EVAL_PERIOD: 0
   DETECTIONS_PER_IMAGE: 350
 
-OUTPUT_DIR: "output/mambavision_cellnuclei_ours"
+OUTPUT_DIR: "output/ssm_di_maskdino_cellnuclei"

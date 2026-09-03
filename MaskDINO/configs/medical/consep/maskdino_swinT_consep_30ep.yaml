@@ -1,5 +1,5 @@
 # CoNSeP — Mask DINO Swin-T baseline (HoVer-Net 256² patches, official 27/14 split)
-# Matched to Ours protocol: bs=4, 30 epochs (4860 iters), DN off, EVAL_PERIOD=0
+# Matched to SSM-MaskDINO protocol: bs=4, 30 epochs (4860 iters), DN off, EVAL_PERIOD=0
 
 _BASE_: "../../coco/instance-segmentation/swin/maskdino_R50_bs16_50ep_4s_dowsample1_2048.yaml"
 

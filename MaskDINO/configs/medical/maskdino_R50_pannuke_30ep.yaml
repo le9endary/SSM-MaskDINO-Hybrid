@@ -1,5 +1,5 @@
 # Baseline: ResNet-50 backbone on PanNuke (30 epochs)
-# Identical training conditions to maskdino_mambavision_pannuke_50ep.yaml
+# Identical training conditions to ssm_maskdino_pannuke.yaml
 #
 # Epoch math (batch=8):
 #   5,179 train images / 8 = 647 iters/epoch

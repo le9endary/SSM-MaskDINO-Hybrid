@@ -29,6 +29,9 @@ def add_dimaskdino_config(cfg):
     cfg.SOLVER.OPTIMIZER = "ADAMW"
     cfg.SOLVER.BACKBONE_MULTIPLIER = 0.1
 
+    # MambaVision backbone (SSM-MaskDINO): T variant only
+    cfg.MODEL.BACKBONE.MAMBAVISION_VARIANT = "T"
+
     # MaskDINO model config
     cfg.MODEL.MaskDINO = CN()
     cfg.MODEL.MaskDINO.LEARN_TGT = False
@@ -84,7 +87,7 @@ def add_dimaskdino_config(cfg):
     cfg.MODEL.SEM_SEG_HEAD.NUM_FEATURE_LEVELS = 3
     cfg.MODEL.SEM_SEG_HEAD.TOTAL_NUM_FEATURE_LEVELS = 4
     cfg.MODEL.SEM_SEG_HEAD.FEATURE_ORDER = 'high2low'  # ['low2high', 'high2low'] high2low: from high level to low level
-    # Ours contribution 3: BiMambaVisionMixer after MSDeformAttn in each encoder layer
+# Bidirectional SSM mixing after MSDeformAttn in each encoder layer
     cfg.MODEL.SEM_SEG_HEAD.USE_SSM_ENCODER = False
 
     #####################

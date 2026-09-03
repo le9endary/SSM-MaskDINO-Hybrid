@@ -23,8 +23,6 @@ from detectron2.utils.logger import setup_logger
 
 # fmt: off
 import os
-os.environ['CUDA_VISIBLE_DEVICES']='7'
-# ids = [0, 1, 2, 3]
 import sys
 sys.path.insert(1, os.path.join(sys.path[0], '..'))
 # fmt: on

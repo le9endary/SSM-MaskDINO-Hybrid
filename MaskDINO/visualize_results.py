@@ -289,7 +289,7 @@ def run_inference_and_visualize(config_path, weights_path, num_images=8):
         draw_combined = ImageDraw.Draw(combined)
         draw_combined.text((100, 5), "Original", fill=(0, 0, 0))
         draw_combined.text((330, 5), f"GT ({len(anns)})", fill=(0, 0, 0))
-        draw_combined.text((580, 5), f"Ours ({num_kept})", fill=(0, 0, 0))
+        draw_combined.text((580, 5), f"SSM-MaskDINO ({num_kept})", fill=(0, 0, 0))
 
         out_path = OUTPUT_VIS_DIR / f"comparison_{i:02d}.png"
         combined.save(out_path)
@@ -306,10 +306,10 @@ if __name__ == "__main__":
                         default="gt_only",
                         help="gt_only: just show GT. predict_and_visualize: run model + compare.")
     parser.add_argument("--config", type=str,
-                        default="configs/medical/maskdino_mambavision_pannuke_ours.yaml",
+                        default="configs/medical/ssm_maskdino_pannuke.yaml",
                         help="Config for model inference")
     parser.add_argument("--weights", type=str,
-                        default="output/mambavision_pannuke_ours/model_final.pth",
+                        default="output/ssm_maskdino_pannuke/model_final.pth",
                         help="Model weights path")
     parser.add_argument("--num-images", type=int, default=8)
     args = parser.parse_args()

@@ -32,7 +32,7 @@ def _cfg(path: Path, package: str):
 
 def test_load_four_ablation_configs():
     med = ROOT / "MaskDINO" / "configs" / "medical"
-    for name in ("maskdino_mambavision_pannuke_ours.yaml",):
+    for name in ("ssm_maskdino_pannuke.yaml",):
         _cfg(med / name, "MaskDINO")
 
 

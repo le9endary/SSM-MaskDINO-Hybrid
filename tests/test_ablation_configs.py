@@ -26,13 +26,13 @@ def _encoder(cfg: dict):
     )
 
 
-def test_di_ours_uses_di_decoder_and_full_encoder():
+def test_ssm_di_maskdino_uses_di_decoder_and_full_encoder():
     cfg = _load(
         ROOT
         / "DI-MaskDINO"
         / "configs"
         / "medical"
-        / "dimaskdino_mambavision_pannuke_ours_di.yaml"
+        / "ssm_di_maskdino_pannuke.yaml"
     )
     feats, mixer = _encoder(cfg)
     assert feats == ["res2", "res3", "res4", "res5"]
@@ -41,7 +41,7 @@ def test_di_ours_uses_di_decoder_and_full_encoder():
 
 
 def test_final_pannuke_config_uses_four_levels_and_builder():
-    cfg = _load(MED / "maskdino_mambavision_pannuke_ours.yaml")
+    cfg = _load(MED / "ssm_maskdino_pannuke.yaml")
     head = cfg["MODEL"]["SEM_SEG_HEAD"]
     expected = ["res2", "res3", "res4", "res5"]
     assert list(head["IN_FEATURES"]) == expected

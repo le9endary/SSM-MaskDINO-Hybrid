@@ -1,4 +1,4 @@
-# DI-MaskDINO R50 on CoNSeP — official architecture, matched Ours protocol.
+# DI-MaskDINO R50 on CoNSeP — official architecture, matched SSM-MaskDINO protocol.
 # 649 train patches / bs4 = 162 iters/epoch -> MAX_ITER = 4860 (30 epochs)
 
 _BASE_: "../Base_DIMaskDINO_COCO.yaml"

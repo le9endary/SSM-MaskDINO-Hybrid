@@ -19,17 +19,29 @@ from pathlib import Path
 
 from detectron2.modeling import BACKBONE_REGISTRY, Backbone, ShapeSpec
 
+import sys
+from pathlib import Path
+
+_TOOLS = Path(__file__).resolve().parents[4] / "tools"
+if str(_TOOLS) not in sys.path:
+    sys.path.insert(0, str(_TOOLS))
+from mambavision_variant import (  # noqa: E402
+    DEFAULT_MAMBAVISION_VARIANT,
+    MAMBAVISION_T_WEIGHTS_URL,
+    normalize_mambavision_variant,
+)
+
 from mambavision.models.mamba_vision import MambaVision
 
 
 @BACKBONE_REGISTRY.register()
 class MambaVisionBackbone(Backbone):
     """
-    MambaVision-Tiny backbone for MaskDINO / Detectron2.
+    MambaVision-T (Tiny) backbone for MaskDINO / Detectron2.
 
-    Taps the four hierarchical feature levels of MambaVision-Tiny and
-    returns them as a dict keyed "res2".."res5" — exactly what MaskDINO's
-    pixel decoder (MSDeformAttn encoder) expects.
+    Only the T variant is supported. Hyperparameters match
+    ``mambavision.models.mamba_vision.mamba_vision_T()`` and ImageNet-1K
+    weights from ``nvidia/MambaVision-T-1K``.
 
     Args:
         freeze_backbone (bool): Freeze all backbone parameters. Recommended
@@ -100,14 +112,12 @@ class MambaVisionBackbone(Backbone):
     def _load_pretrained(self, model_path: str):
         model_path = Path(model_path)
         if not model_path.is_file():
-            url = (
-                "https://huggingface.co/nvidia/MambaVision-T-1K/resolve/main/"
-                "mambavision_tiny_1k.pth.tar"
+            print(
+                f"[MambaVisionBackbone] Downloading MambaVision-T weights to {model_path} ..."
             )
-            print(f"[MambaVisionBackbone] Downloading pretrained weights to {model_path} ...")
-            torch.hub.download_url_to_file(url, str(model_path))
+            torch.hub.download_url_to_file(MAMBAVISION_T_WEIGHTS_URL, str(model_path))
 
-        print(f"[MambaVisionBackbone] Loading weights from {model_path}")
+        print(f"[MambaVisionBackbone] Loading MambaVision-T weights from {model_path}")
         # weights_only=False needed because .pth.tar checkpoint contains argparse.Namespace
         ckpt = torch.load(str(model_path), map_location="cpu", weights_only=False)
 
@@ -184,10 +194,14 @@ class MambaVisionBackbone(Backbone):
 @BACKBONE_REGISTRY.register()
 def build_mambavision_backbone(cfg, input_shape):
     """
-    Config-aware Detectron2 entry point. Experiments that need FREEZE_AT and
-    feature routing to be honored must select ``build_mambavision_backbone``;
-    registering the module class directly bypasses this translation layer.
+    Config-aware Detectron2 entry point for MambaVision-T only.
+
+    Set ``MODEL.BACKBONE.MAMBAVISION_VARIANT: T`` in YAML (default). Other
+    MambaVision sizes are rejected.
     """
+    normalize_mambavision_variant(
+        getattr(cfg.MODEL.BACKBONE, "MAMBAVISION_VARIANT", DEFAULT_MAMBAVISION_VARIANT)
+    )
     freeze = cfg.MODEL.BACKBONE.FREEZE_AT > 0
     requested_features = list(cfg.MODEL.SEM_SEG_HEAD.IN_FEATURES)
     requested_features.extend(cfg.MODEL.SEM_SEG_HEAD.DEFORMABLE_TRANSFORMER_ENCODER_IN_FEATURES)

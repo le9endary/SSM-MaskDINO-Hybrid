@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-title: SSM-MaskDINO-Hybrid
+title: SSM-MaskDINO
 message: If you use this software, please cite it and the upstream methods.
 type: software
 authors:
@@ -11,6 +11,7 @@ authors:
     given-names: Waqas
 license: Apache-2.0
 abstract: >-
-  Hybrid SSM-Transformer MaskDINO with high-resolution feature routing and
-  bidirectional state-space mixing for joint medical object detection and
-  instance segmentation.
+  SSM-MaskDINO and SSM-DI-MaskDINO extend Mask DINO and DI-MaskDINO with a
+  MambaVision-T encoder, high-resolution feature routing, and bidirectional
+  state-space mixing for joint medical object detection and instance
+  segmentation.

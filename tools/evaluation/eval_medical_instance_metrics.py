@@ -17,7 +17,7 @@ Usage:
     --pred path/to/coco_instances_results.json \\
     --dataset cellnuclei \\
     --score-thresh 0.5 \\
-    --out output/cellnuclei_ours_metrics.json
+    --out output/cellnuclei_metrics.json
 """
 
 from __future__ import annotations

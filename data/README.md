@@ -1,18 +1,26 @@
 # Datasets
 
-Store converted images and JSON annotations here or set `DATA_ROOT` to an
-external dataset directory. Dataset files are excluded from version control.
+Converted datasets live under `DATA_ROOT` (default: `<repo>/data/`). Raw files
+and checkpoints are excluded from version control.
 
-```
+## Directory layout
+
+After conversion, `DATA_ROOT` should contain:
+
+```text
 pannuke/
-pannuke_3fold/
-pannuke_raw/          # HuggingFace parquet cache for converters
-consep/
-consep_patches/
-consep_raw/
+  annotations/train.json
+  annotations/test.json
+  images/train/
+  images/test/
+
+pannuke_3fold/          # optional — Warwick 3-fold cross-validation layout
+consep/                 # full 1000×1000 tiles (27 train / 14 test)
+consep_patches/         # 256² patches used for training (649 train / 322 test)
+consep_raw/official/CoNSeP/   # raw HoVer-Net release (Train/ and Test/)
 busi/
 cellnuclei/
 ```
 
-See the root README for converter commands. Registration is automatic when the
-annotation files exist (`DATA_ROOT` or `<repo>/data`).
+Dataset registration is automatic when the annotation files exist. See the root
+[`README.md`](../README.md) for download and conversion commands for each dataset.

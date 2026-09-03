@@ -1,5 +1,5 @@
 # CoNSeP — Mask DINO ResNet-50 baseline
-# Matched to Ours protocol: bs=4, 30 epochs (4860 iters), DN off, EVAL_PERIOD=0
+# Matched to SSM-MaskDINO protocol: bs=4, 30 epochs (4860 iters), DN off, EVAL_PERIOD=0
 # Encoder: F3–F5 (standard Mask DINO), no SSM
 
 _BASE_: "../../coco/instance-segmentation/maskdino_R50_bs16_50ep_3s_dowsample1_2048.yaml"

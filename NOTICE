@@ -1,5 +1,5 @@
-SSM-MaskDINO-Hybrid
-===================
+SSM-MaskDINO
+============
 
 This distribution includes modified copies of the following projects.
 All of them are used under the Apache License 2.0 unless noted.
@@ -20,7 +20,7 @@ Detectron2
 MambaVision
   NVIDIA MambaVision-T ImageNet-1K backbone.
   https://huggingface.co/nvidia/MambaVision-T-1K
-  Used as a public hybrid encoder. This work does not propose a new backbone.
+  Used as the encoder backbone. This work does not propose a new backbone.
 
 PanNuke-metrics primitives in tools/pannuke_pq/pq_core.py
   Adapted from TissueImageAnalytics/PanNuke-metrics.

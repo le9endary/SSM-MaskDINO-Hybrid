@@ -284,7 +284,7 @@ def main():
     )
     parser.add_argument(
         "--method-name",
-        default="Ours (MambaVision-T, F2-F5, BiMamba, DN off)",
+        default="SSM-MaskDINO (MambaVision-T, F2–F5, BiMamba, DN off)",
     )
     args = parser.parse_args()
 

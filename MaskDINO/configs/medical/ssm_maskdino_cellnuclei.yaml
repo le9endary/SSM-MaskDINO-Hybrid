@@ -1,17 +1,17 @@
-# CoNSeP — final SSM-MaskDINO (HoVer-Net 256² patches, official 27/14 tile split)
-# Train-only schedule: EVAL_PERIOD=0 (eval later when credits allow)
+# SSM-MaskDINO on Cellnuclei — F2–F5 routing, BiMamba mixer, DN off
 
-_BASE_: "../../coco/instance-segmentation/maskdino_R50_bs16_50ep_3s_dowsample1_2048.yaml"
+_BASE_: "../coco/instance-segmentation/maskdino_R50_bs16_50ep_3s_dowsample1_2048.yaml"
 
 MODEL:
   META_ARCHITECTURE: "MaskDINO"
   BACKBONE:
     NAME: "build_mambavision_backbone"
+    MAMBAVISION_VARIANT: "T"
     FREEZE_AT: 0
   WEIGHTS: ""
 
   SEM_SEG_HEAD:
-    NUM_CLASSES: 4
+    NUM_CLASSES: 1
     IN_FEATURES: ["res2", "res3", "res4", "res5"]
     DEFORMABLE_TRANSFORMER_ENCODER_IN_FEATURES: ["res2", "res3", "res4", "res5"]
     NUM_FEATURE_LEVELS: 4
@@ -19,14 +19,14 @@ MODEL:
     USE_SSM_ENCODER: true
 
   MaskDINO:
-    NUM_OBJECT_QUERIES: 200
+    NUM_OBJECT_QUERIES: 350
     DN: "no"
     DN_NUM: 0
     TRAIN_NUM_POINTS: 6272
 
 DATASETS:
-  TRAIN: ("consep_patches_train",)
-  TEST:  ("consep_patches_test",)
+  TRAIN: ("cellnuclei_train",)
+  TEST:  ("cellnuclei_test",)
 
 INPUT:
   IMAGE_SIZE: 256
@@ -42,11 +42,10 @@ DATALOADER:
   NUM_WORKERS: 4
 
 SOLVER:
-  # 649 train patches × 30 epochs / bs4 ≈ 4860 iters
   IMS_PER_BATCH: 4
   BASE_LR: 0.0001
-  MAX_ITER: 4860
-  STEPS: (3888, 4374)
+  MAX_ITER: 3540
+  STEPS: (2832, 3292)
   WARMUP_FACTOR: 1.0
   WARMUP_ITERS: 100
   WEIGHT_DECAY: 0.05
@@ -61,7 +60,7 @@ SOLVER:
     ENABLED: True
 
 TEST:
-  EVAL_PERIOD: 0
-  DETECTIONS_PER_IMAGE: 300
+  EVAL_PERIOD: 500
+  DETECTIONS_PER_IMAGE: 350
 
-OUTPUT_DIR: "output/consep_patches/mambavision_ours_30ep"
+OUTPUT_DIR: "output/ssm_maskdino_cellnuclei"

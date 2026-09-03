@@ -125,7 +125,9 @@ def main():
     args = parser.parse_args()
     npz_path = require_exists(
         args.npz,
-        "Cellnuclei MedSegBench npz (default ~/.medsegbench/cellnuclei_256.npz)",
+        "Cellnuclei MedSegBench npz at ~/.medsegbench/cellnuclei_256.npz "
+        "(pip install medsegbench && python -c "
+        "\"from medsegbench import CellnucleiMSBench; CellnucleiMSBench('train', size=256, download=True)\")",
     )
     out = args.output_dir
 

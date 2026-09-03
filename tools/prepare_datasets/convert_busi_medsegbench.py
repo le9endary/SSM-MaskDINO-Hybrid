@@ -105,7 +105,9 @@ def main():
     args = parser.parse_args()
     npz_path = require_exists(
         args.npz,
-        "BUSI MedSegBench npz (default ~/.medsegbench/busi_256.npz)",
+        "BUSI MedSegBench npz at ~/.medsegbench/busi_256.npz "
+        "(pip install medsegbench && python -c "
+        "\"from medsegbench import BusiMSBench; BusiMSBench('train', size=256, download=True)\")",
     )
     out = args.output_dir
 

@@ -7,14 +7,14 @@ PanNuke-style layout (matches Figure 3 in the paper):
 
 Modes:
   gt_only       - Input + GT only (no model required)
-  compare       - Input + GT + Ours (+ optional Baseline column)
+  compare       - Input + GT + SSM-MaskDINO (+ optional Baseline column)
 
 Usage:
   python visualize_medical_inst.py --dataset busi --mode gt_only --num-images 12
   python visualize_medical_inst.py --dataset cellnuclei --mode compare \\
-      --config configs/medical/maskdino_mambavision_cellnuclei_ours.yaml \\
+      --config configs/medical/ssm_maskdino_cellnuclei.yaml \\
       --weights /path/to/model_final.pth \\
-      --baseline-config configs/medical/maskdino_mambavision_cellnuclei_baseline.yaml \\
+      --baseline-config configs/medical/maskdino_R50_cellnuclei_30ep.yaml \\
       --baseline-weights /path/to/baseline_model_final.pth
 """
 
@@ -34,7 +34,7 @@ OUT_ROOT = Path(__file__).resolve().parent / "output" / "qualitative_candidates"
 
 # BUSI / Cellnuclei: single foreground class, one overlay color for all panels.
 BINARY_COLOR = (0, 200, 80)
-OURS_COLOR = BINARY_COLOR
+PRED_COLOR = BINARY_COLOR
 BASELINE_COLOR = BINARY_COLOR
 
 
@@ -197,7 +197,7 @@ def run_compare(
         cfg.INPUT.MAX_SIZE_TEST = 256
         return DefaultPredictor(cfg)
 
-    ours_pred = build_predictor(config, weights)
+    model_pred = build_predictor(config, weights)
     base_pred = (
         build_predictor(baseline_config, baseline_weights)
         if baseline_config and baseline_weights
@@ -242,9 +242,9 @@ def run_compare(
         gt = draw_instances(img, anns, BINARY_COLOR)
 
         img_np = np.array(img)
-        ours_out = ours_pred(img_np)["instances"].to("cpu")
-        ours_dets = instances_to_dets(ours_out, score_thresh)
-        ours_vis = draw_instances(img, [], OURS_COLOR, detections=ours_dets)
+        model_out = model_pred(img_np)["instances"].to("cpu")
+        model_dets = instances_to_dets(model_out, score_thresh)
+        model_vis = draw_instances(img, [], PRED_COLOR, detections=model_dets)
 
         panels = [("Input", img), (f"Expert annotation ({len(anns)})", gt)]
         if base_pred is not None:
@@ -252,7 +252,7 @@ def run_compare(
             base_dets = instances_to_dets(base_out, score_thresh)
             base_vis = draw_instances(img, [], BASELINE_COLOR, detections=base_dets)
             panels.append((f"MambaVision baseline ({len(base_dets)})", base_vis))
-        panels.append((f"Ours ({len(ours_dets)})", ours_vis))
+        panels.append((f"SSM-MaskDINO ({len(model_dets)})", model_vis))
 
         panel = make_panel(img, panels)
         stem = im_info["file_name"].replace(".png", "")
@@ -264,7 +264,7 @@ def run_compare(
                 "image_id": im_info["id"],
                 "file_name": im_info["file_name"],
                 "gt_instances": len(anns),
-                "ours_detections": len(ours_dets),
+                "predicted_detections": len(model_dets),
             }
         )
         print(f"  saved {out_path}")

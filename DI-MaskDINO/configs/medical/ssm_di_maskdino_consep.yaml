@@ -1,14 +1,5 @@
-# SSM-DI-MaskDINO on PanNuke — Ours 3 contributions + DI decoder
-#
-# Ours:
-#   1) MambaVision-T backbone
-#   2) F2–F5 into pixel encoder
-#   3) BiMambaMixer (USE_SSM_ENCODER=true)
-# DI (kept):
-#   DIMaskDINODecoder + FIRST_SELECTED_QUERIES + TI_LAYERS + BATO
-#
-# Fair PanNuke protocol (final SSM-MaskDINO schedule):
-#   folds 1+2 train / fold 3 test, 256², bs=4, 30ep → 38820 iters, DN off, Q=200
+# SSM-DI-MaskDINO on CoNSeP — MambaVision-T encoder, DI-MaskDINO decoder
+# 649 patches, bs=4, 30 epochs, DN off, Q=200
 
 _BASE_: "../Base_DIMaskDINO_COCO.yaml"
 
@@ -16,11 +7,12 @@ MODEL:
   META_ARCHITECTURE: "MaskDINO"
   BACKBONE:
     NAME: "build_mambavision_backbone"
+    MAMBAVISION_VARIANT: "T"
     FREEZE_AT: 0
   WEIGHTS: ""
 
   SEM_SEG_HEAD:
-    NUM_CLASSES: 5
+    NUM_CLASSES: 4
     IN_FEATURES: ["res2", "res3", "res4", "res5"]
     DEFORMABLE_TRANSFORMER_ENCODER_IN_FEATURES: ["res2", "res3", "res4", "res5"]
     NUM_FEATURE_LEVELS: 4
@@ -38,8 +30,8 @@ MODEL:
     TRAIN_NUM_POINTS: 6272
 
 DATASETS:
-  TRAIN: ("pannuke_train",)
-  TEST:  ("pannuke_test",)
+  TRAIN: ("consep_patches_train",)
+  TEST:  ("consep_patches_test",)
 
 INPUT:
   IMAGE_SIZE: 256
@@ -57,10 +49,10 @@ DATALOADER:
 SOLVER:
   IMS_PER_BATCH: 4
   BASE_LR: 0.0001
-  MAX_ITER: 38820
-  STEPS: (31056, 36103)
+  MAX_ITER: 4860
+  STEPS: (3888, 4374)
   WARMUP_FACTOR: 1.0
-  WARMUP_ITERS: 200
+  WARMUP_ITERS: 100
   WEIGHT_DECAY: 0.05
   OPTIMIZER: "ADAMW"
   BACKBONE_MULTIPLIER: 0.1
@@ -73,8 +65,7 @@ SOLVER:
     ENABLED: True
 
 TEST:
-  # 0 = train only; one official COCO eval after model_final (saves ~38× full test passes)
   EVAL_PERIOD: 0
   DETECTIONS_PER_IMAGE: 300
 
-OUTPUT_DIR: "output/dimaskdino_mambavision_pannuke_ours_di_30ep"
+OUTPUT_DIR: "output/ssm_di_maskdino_consep"

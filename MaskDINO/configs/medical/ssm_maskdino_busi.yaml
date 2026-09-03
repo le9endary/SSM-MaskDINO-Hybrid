@@ -1,19 +1,12 @@
-# SSM-DI-MaskDINO on BUSI — Ours 3 + DI decoder
-#
-# Fair match to final SSM-MaskDINO (maskdino_mambavision_busi_ours.yaml):
-#   452 train / 131 test, 256², bs=4, 30ep → 3390 iters, Q=200, DN off,
-#   F2–F5 + BiMamba, NUM_CLASSES=1, DETECTIONS_PER_IMAGE=10
-# DI kept: DIMaskDINODecoder + FIRST_SELECTED_QUERIES=400
-#
-# Eval: PolypEvaluator Dice/IoU (merged binary masks, score≥0.5)
-# EVAL_PERIOD=0 → one final eval after train (no mid-train GPU waste)
+# SSM-MaskDINO on BUSI — F2–F5 routing, BiMamba mixer, DN off
 
-_BASE_: "../Base_DIMaskDINO_COCO.yaml"
+_BASE_: "../coco/instance-segmentation/maskdino_R50_bs16_50ep_3s_dowsample1_2048.yaml"
 
 MODEL:
   META_ARCHITECTURE: "MaskDINO"
   BACKBONE:
     NAME: "build_mambavision_backbone"
+    MAMBAVISION_VARIANT: "T"
     FREEZE_AT: 0
   WEIGHTS: ""
 
@@ -26,11 +19,7 @@ MODEL:
     USE_SSM_ENCODER: true
 
   MaskDINO:
-    TRANSFORMER_DECODER_NAME: "DIMaskDINODecoder"
     NUM_OBJECT_QUERIES: 200
-    FIRST_SELECTED_QUERIES: 400
-    NUM_GUIDING_TOKENS: 50
-    TI_LAYERS: 2
     DN: "no"
     DN_NUM: 0
     TRAIN_NUM_POINTS: 6272
@@ -71,7 +60,7 @@ SOLVER:
     ENABLED: True
 
 TEST:
-  EVAL_PERIOD: 0
+  EVAL_PERIOD: 500
   DETECTIONS_PER_IMAGE: 10
 
-OUTPUT_DIR: "output/dimaskdino_mambavision_busi_ours_di_30ep"
+OUTPUT_DIR: "output/ssm_maskdino_busi"
